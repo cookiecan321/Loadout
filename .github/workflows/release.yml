@@ -112,6 +112,8 @@ jobs:
           draft: false
           prerelease: false
           body_path: release_notes.md
+          # 同一个 tag 重发时（例如强推修 bug），覆盖已有资产而不是报 already_exists
+          overwrite_files: true
           files: |
             dist/Loadout-Setup-*.exe
             dist/Loadout.zip
