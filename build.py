@@ -23,6 +23,15 @@ GUIDE = os.path.join(BASE, "README.md")
 sys.path.insert(0, BASE)
 import appmeta  # noqa: E402
 
+# GitHub Actions 的 Windows runner 默认按 cp1252 输出，打印中文会直接
+# UnicodeEncodeError 把打包带崩（本地是中文系统看不出来）。
+# 这里强制把标准输出切到 UTF-8；万一失败也只用替换字符，绝不让日志挂掉构建。
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+
 
 def step(text: str) -> None:
     print(f"\n=== {text}", flush=True)
@@ -30,7 +39,12 @@ def step(text: str) -> None:
 
 def run(cmd: list[str]) -> None:
     print("  $ " + " ".join(cmd), flush=True)
-    subprocess.run(cmd, cwd=BASE, check=True)
+    # 子进程（appicon.py / PyInstaller）也强制 UTF-8，否则在英文 Windows 上
+    # 它们打印中文时会以 cp1252 编码失败，而父进程这边看不出原因。
+    child_env = dict(os.environ)
+    child_env["PYTHONUTF8"] = "1"
+    child_env["PYTHONIOENCODING"] = "utf-8"
+    subprocess.run(cmd, cwd=BASE, check=True, env=child_env)
 
 
 def human(size: int) -> str:
