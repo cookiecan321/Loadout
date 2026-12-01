@@ -1,0 +1,13 @@
+# 统一换行符，避免在 Windows 和 CI 之间来回改文件
+* text=auto
+
+*.py    text eol=lf
+*.md    text eol=lf
+*.yml   text eol=lf
+*.bat   text eol=crlf
+*.nsi   text eol=crlf
+*.txt   text eol=lf
+
+*.ico   binary
+*.bmp   binary
+*.exe   binary

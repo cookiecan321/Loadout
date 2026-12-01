@@ -1,0 +1,3 @@
+# 界面框架（本项目只用到 QtCore / QtGui / QtWidgets）
+# 想省一半安装体积可改成：PySide6-Essentials>=6.5
+PySide6>=6.5
