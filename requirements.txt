@@ -1,4 +1,4 @@
-# 界面框架（本项目只用到 QtCore / QtGui / QtWidgets）
-# 锁定 6.9.1：这是实测验证过的版本，本机与 CI 产物保持一致。
-# 不要改回 PySide6>=6.5 —— 云端会装到最新的 Qt 6.12，安装包会大 7MB 且未经测试。
-PySide6==6.9.1
+# 界面框架：本项目只用到 QtCore / QtGui / QtWidgets，全在 Essentials 包里。
+# 不要写全量 PySide6 —— 会多带 PySide6-Addons（Multimedia / WebEngine / 3D 等），
+# 安装包凭空大 5MB；也不要放开版本，否则云端会装到未验证的 Qt 版本。
+PySide6-Essentials==6.9.1
